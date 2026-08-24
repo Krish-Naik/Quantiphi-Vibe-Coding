@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Subscription {
+  id              String   @id @default(uuid())
+  serviceName     String
+  costMinorUnits  Int
+  currencyCode    String   @default("INR")
+  billingCycle    String
+  nextRenewalDate DateTime
+  status          String   @default("ACTIVE")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
