@@ -7,7 +7,7 @@ export const subscriptionSchema = z.object({
   nextRenewalDate: z.string().refine((dateString) => {
     const date = new Date(dateString);
     const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    today.setUTCHours(0, 0, 0, 0);
     return date >= today;
   }, {
     message: 'Next renewal date cannot be in the past'

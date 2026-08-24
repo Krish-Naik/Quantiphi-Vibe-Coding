@@ -20,12 +20,12 @@ app.use('/api/v1', subscriptionRoutes)
 // Error Handler Middleware
 app.use((err, req, res, next) => {
   console.error(err.stack)
-  if (err.name === 'ZodError') {
+    if (err.name === 'ZodError') {
     return res.status(400).json({
       error: {
         code: 'VALIDATION_ERROR',
         message: 'Invalid request data',
-        fields: err.errors
+        fields: err.issues
       }
     })
   }
